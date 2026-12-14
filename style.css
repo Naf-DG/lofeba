@@ -1,0 +1,543 @@
+/* ===== Couleurs du site (à changer ici pour tout le site) ===== */
+:root {
+    /* couleur principale (bleu nuit) : en-tête, titres */
+    --principale: #1b2a41;
+    /* couleur d'action (orange) : boutons, prix ; en marketing, une couleur vive attire le clic */
+    --action: #ff6b35;
+    /* couleur de fond des pages */
+    --fond: #f7f7f9;
+    /* vert pour les succès */
+    --vert: #2e7d32;
+}
+
+/* ===== Style général ===== */
+body {
+    /* police moderne et lisible */
+    font-family: "Segoe UI", Arial, sans-serif;
+    /* enlève la marge par défaut du navigateur */
+    margin: 0;
+    /* fond de page */
+    background: var(--fond);
+    /* couleur du texte */
+    color: #222;
+}
+
+/* titres */
+h2, h3 {
+    /* couleur principale */
+    color: var(--principale);
+}
+
+/* ===== Bandeau promo tout en haut ===== */
+.bandeau {
+    /* fond orange */
+    background: var(--action);
+    /* texte blanc */
+    color: white;
+    /* texte centré */
+    text-align: center;
+    /* espace intérieur */
+    padding: 6px;
+    /* texte un peu plus petit */
+    font-size: 14px;
+}
+
+/* ===== En-tête et menu ===== */
+header {
+    /* place le logo à gauche et le menu à droite */
+    display: flex;
+    justify-content: space-between;
+    /* centre verticalement */
+    align-items: center;
+    /* espace intérieur */
+    padding: 10px 30px;
+    /* fond bleu nuit */
+    background: var(--principale);
+    /* l'en-tête reste visible en haut quand on fait défiler la page */
+    position: sticky;
+    top: 0;
+    /* passe au-dessus du reste */
+    z-index: 10;
+}
+
+/* logo LOFEBA */
+header h1 a {
+    /* espace entre les lettres (effet "marque") */
+    letter-spacing: 3px;
+}
+
+/* liens de l'en-tête */
+header a {
+    /* texte blanc */
+    color: white;
+    /* enlève le soulignement */
+    text-decoration: none;
+}
+
+/* barre de navigation */
+nav {
+    /* liens côte à côte */
+    display: flex;
+    /* espace entre les liens */
+    gap: 10px;
+}
+
+/* liens du menu */
+nav a {
+    /* espace intérieur */
+    padding: 8px 14px;
+    /* coins arrondis */
+    border-radius: 20px;
+}
+
+/* lien survolé ou page actuelle */
+nav a:hover, nav a.actif {
+    /* fond blanc transparent */
+    background: rgba(255, 255, 255, 0.15);
+}
+
+/* pastille du nombre d'articles */
+.pastille {
+    /* fond orange */
+    background: var(--action);
+    /* coins ronds */
+    border-radius: 10px;
+    /* espace intérieur */
+    padding: 1px 8px;
+    /* petit texte */
+    font-size: 13px;
+}
+
+/* ===== Bannière d'accueil (hero) ===== */
+.hero {
+    /* dégradé de couleur en fond */
+    background: linear-gradient(135deg, var(--principale), #3a506b);
+    /* texte blanc */
+    color: white;
+    /* texte centré */
+    text-align: center;
+    /* grand espace intérieur */
+    padding: 70px 20px;
+}
+
+/* titre de la bannière */
+.hero h2 {
+    /* très grand */
+    font-size: 42px;
+    /* blanc */
+    color: white;
+    /* pas de marge en haut */
+    margin-top: 0;
+}
+
+/* texte de la bannière */
+.hero p {
+    /* un peu plus grand que la normale */
+    font-size: 18px;
+    /* marge en bas avant le bouton */
+    margin-bottom: 25px;
+}
+
+/* ===== Contenu principal ===== */
+main {
+    /* largeur maximale */
+    max-width: 1000px;
+    /* centré horizontalement */
+    margin: 30px auto;
+    /* espace sur les côtés */
+    padding: 0 20px;
+    /* hauteur minimale pour que le pied de page reste en bas */
+    min-height: 50vh;
+}
+
+/* ===== Grille et cartes produits ===== */
+.grille {
+    /* active la grille CSS */
+    display: grid;
+    /* 3 colonnes de même largeur */
+    grid-template-columns: repeat(3, 1fr);
+    /* espace entre les cartes */
+    gap: 25px;
+}
+
+/* carte d'un produit */
+.carte {
+    /* fond blanc */
+    background: white;
+    /* espace intérieur */
+    padding: 15px;
+    /* coins arrondis */
+    border-radius: 12px;
+    /* texte centré */
+    text-align: center;
+    /* ombre légère */
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
+    /* animation douce au survol */
+    transition: transform 0.2s, box-shadow 0.2s;
+}
+
+/* carte survolée par la souris */
+.carte:hover {
+    /* la carte monte légèrement */
+    transform: translateY(-5px);
+    /* ombre plus forte */
+    box-shadow: 0 8px 20px rgba(0, 0, 0, 0.15);
+}
+
+/* image dans la carte */
+.carte img {
+    /* toute la largeur */
+    width: 100%;
+    /* hauteur fixe */
+    height: 200px;
+    /* recadre sans déformer */
+    object-fit: cover;
+    /* coins arrondis */
+    border-radius: 8px;
+}
+
+/* prix */
+.prix {
+    /* gros et gras */
+    font-size: 20px;
+    font-weight: bold;
+    /* couleur d'action */
+    color: var(--action);
+}
+
+/* ===== Boutons ===== */
+.bouton {
+    /* permet l'espace intérieur */
+    display: inline-block;
+    /* espace intérieur */
+    padding: 10px 20px;
+    /* fond orange */
+    background: var(--action);
+    /* texte blanc */
+    color: white;
+    /* pas de soulignement */
+    text-decoration: none;
+    /* pas de bordure */
+    border: none;
+    /* coins arrondis */
+    border-radius: 25px;
+    /* texte en gras */
+    font-weight: bold;
+    /* même taille de texte pour liens et boutons */
+    font-size: 15px;
+    /* curseur main */
+    cursor: pointer;
+    /* animation douce */
+    transition: opacity 0.2s;
+}
+
+/* bouton survolé */
+.bouton:hover {
+    /* légèrement transparent */
+    opacity: 0.85;
+}
+
+/* grand bouton */
+.gros {
+    /* plus d'espace intérieur */
+    padding: 14px 30px;
+    /* texte plus grand */
+    font-size: 17px;
+}
+
+/* bouton secondaire gris */
+.gris {
+    /* fond gris */
+    background: #8a8f98;
+}
+
+/* ===== Messages ===== */
+.message {
+    /* espace intérieur */
+    padding: 12px 15px;
+    /* coins arrondis */
+    border-radius: 8px;
+}
+
+/* message de succès (vert) */
+.succes {
+    /* fond vert clair */
+    background: #e8f5e9;
+    /* bordure verte à gauche */
+    border-left: 5px solid var(--vert);
+}
+
+/* message d'information (bleu) */
+.info {
+    /* fond bleu clair */
+    background: #e3f2fd;
+    /* bordure bleue à gauche */
+    border-left: 5px solid #1e88e5;
+}
+
+/* message d'erreur (rouge) */
+.erreur {
+    /* fond rouge clair */
+    background: #ffebee;
+    /* bordure rouge à gauche */
+    border-left: 5px solid #c62828;
+}
+
+/* message d'annulation (orange) */
+.annule {
+    /* fond orange clair */
+    background: #fff3e0;
+    /* bordure orange à gauche */
+    border-left: 5px solid #ef6c00;
+}
+
+/* ===== Panier ===== */
+table {
+    /* toute la largeur */
+    width: 100%;
+    /* bordures collées */
+    border-collapse: collapse;
+    /* fond blanc */
+    background: white;
+    /* coins arrondis (overflow cache ce qui dépasse) */
+    border-radius: 10px;
+    overflow: hidden;
+}
+
+/* cellules */
+th, td {
+    /* espace intérieur */
+    padding: 12px;
+    /* ligne de séparation */
+    border-bottom: 1px solid #eee;
+    /* texte à gauche */
+    text-align: left;
+}
+
+/* titres de colonnes */
+th {
+    /* fond bleu nuit */
+    background: var(--principale);
+    /* texte blanc */
+    color: white;
+}
+
+/* lien "Retirer" */
+.retirer {
+    /* rouge */
+    color: #c62828;
+}
+
+/* bloc des totaux */
+.totaux {
+    /* aligné à droite */
+    text-align: right;
+}
+
+/* total */
+.total {
+    /* grand */
+    font-size: 22px;
+    /* gras */
+    font-weight: bold;
+}
+
+/* rangée de boutons */
+.actions {
+    /* boutons côte à côte */
+    display: flex;
+    /* collés à droite */
+    justify-content: flex-end;
+    /* espace entre boutons */
+    gap: 10px;
+    /* passent à la ligne sur petit écran */
+    flex-wrap: wrap;
+}
+
+/* ===== Page commande ===== */
+.deux-colonnes {
+    /* grille de 2 colonnes : formulaire plus large que le récap */
+    display: grid;
+    grid-template-columns: 2fr 1fr;
+    /* espace entre les colonnes */
+    gap: 30px;
+    /* aligne les colonnes en haut */
+    align-items: start;
+}
+
+/* formulaire */
+form {
+    /* éléments empilés */
+    display: flex;
+    flex-direction: column;
+    /* espace entre éléments */
+    gap: 8px;
+    /* fond blanc */
+    background: white;
+    /* espace intérieur */
+    padding: 25px;
+    /* coins arrondis */
+    border-radius: 12px;
+}
+
+/* champs du formulaire */
+input[type="text"], input[type="email"], textarea {
+    /* espace intérieur */
+    padding: 10px;
+    /* bordure grise */
+    border: 1px solid #ccc;
+    /* coins arrondis */
+    border-radius: 6px;
+    /* même police que le site */
+    font-family: inherit;
+}
+
+/* choix de paiement */
+.choix {
+    /* bordure autour de chaque choix */
+    border: 1px solid #ddd;
+    /* espace intérieur */
+    padding: 10px;
+    /* coins arrondis */
+    border-radius: 6px;
+    /* curseur main */
+    cursor: pointer;
+}
+
+/* champs de la carte : cachés par défaut */
+.champs-carte {
+    /* invisibles */
+    display: none;
+    /* espace entre les champs */
+    gap: 8px;
+}
+
+/* si le formulaire contient la case "carte" cochée, on affiche les champs de la carte */
+form:has(#choix-carte:checked) .champs-carte {
+    /* visibles, côte à côte */
+    display: flex;
+}
+
+/* petit texte */
+.petit {
+    /* plus petit */
+    font-size: 13px;
+    /* gris */
+    color: #777;
+}
+
+/* récapitulatif */
+.recap {
+    /* fond blanc */
+    background: white;
+    /* espace intérieur */
+    padding: 20px;
+    /* coins arrondis */
+    border-radius: 12px;
+    /* reste visible en défilant */
+    position: sticky;
+    top: 90px;
+}
+
+/* lignes du récap : texte à gauche, montant à droite */
+.recap p {
+    /* met le texte et le montant sur la même ligne */
+    display: flex;
+    /* écarte le texte (gauche) du montant (droite) */
+    justify-content: space-between;
+    /* espace entre les deux */
+    gap: 10px;
+}
+
+/* montants du récap */
+.recap span {
+    /* le prix ne se coupe jamais sur deux lignes */
+    white-space: nowrap;
+}
+
+/* boîte de résultat (commande validée ou annulée) */
+.resultat {
+    /* centré */
+    text-align: center;
+    /* espace intérieur */
+    padding: 40px;
+    /* coins arrondis */
+    border-radius: 12px;
+    /* largeur max */
+    max-width: 600px;
+    /* centré horizontalement */
+    margin: 0 auto;
+}
+
+/* grand symbole ✅ ou ❌ */
+.symbole {
+    /* très grand */
+    font-size: 60px;
+    /* pas de marge */
+    margin: 0;
+}
+
+/* ===== Pied de page ===== */
+footer {
+    /* fond bleu nuit */
+    background: var(--principale);
+    /* texte blanc */
+    color: white;
+    /* espace intérieur */
+    padding: 30px 20px 10px;
+    /* marge au-dessus */
+    margin-top: 40px;
+}
+
+/* rangée des atouts */
+.atouts {
+    /* 4 colonnes */
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    /* espace */
+    gap: 20px;
+    /* largeur max */
+    max-width: 1000px;
+    /* centré */
+    margin: 0 auto;
+    /* texte centré */
+    text-align: center;
+    /* icônes un peu plus grandes */
+    font-size: 14px;
+}
+
+/* titre de chaque atout */
+.atouts strong {
+    /* sur sa propre ligne */
+    display: block;
+    /* petite marge */
+    margin: 5px 0;
+}
+
+/* mention de bas de page */
+.mention {
+    /* centré */
+    text-align: center;
+    /* petit */
+    font-size: 12px;
+    /* gris clair */
+    color: #aab;
+    /* marge au-dessus */
+    margin-top: 25px;
+}
+
+/* ===== Téléphones (écran de moins de 700 px) ===== */
+@media (max-width: 700px) {
+    /* une seule colonne partout */
+    .grille, .deux-colonnes, .atouts {
+        grid-template-columns: 1fr;
+    }
+    /* en-tête empilé */
+    header {
+        flex-direction: column;
+    }
+    /* titre de la bannière plus petit */
+    .hero h2 {
+        font-size: 30px;
+    }
+}
