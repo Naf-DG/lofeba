@@ -526,7 +526,7 @@ footer {
     margin-top: 25px;
 }
 
-/* ===== Téléphones (écran de moins de 700 px) ===== */
+/* === Téléphones (écran de moins de 700 px) ===== */
 @media (max-width: 700px) {
     /* une seule colonne partout */
     .grille, .deux-colonnes, .atouts {
